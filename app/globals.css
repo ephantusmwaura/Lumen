@@ -1,0 +1,144 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 9%;
+
+    --card: 0 0% 98%;
+    --card-foreground: 0 0% 9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 9%;
+
+    --primary: 0 0% 9%;
+    --primary-foreground: 0 0% 98%;
+
+    --secondary: 0 0% 96.1%;
+    --secondary-foreground: 0 0% 9%;
+
+    --muted: 0 0% 96.1%;
+    --muted-foreground: 0 0% 45.1%;
+
+    --accent: 0 0% 96.1%;
+    --accent-foreground: 0 0% 9%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 0 0% 89.8%;
+    --input: 0 0% 89.8%;
+    --ring: 0 0% 3.9%;
+
+    --radius: 1.25rem;
+    
+    --glass: 0 0% 100% / 0.7;
+    --glass-border: 0 0% 0% / 0.1;
+  }
+
+  .dark {
+    --background: 0 0% 3.9%;
+    --foreground: 0 0% 98%;
+
+    --card: 0 0% 3.9%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 0 0% 3.9%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 0 0% 98%;
+    --primary-foreground: 0 0% 9%;
+
+    --secondary: 0 0% 14.9%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 0 0% 14.9%;
+    --muted-foreground: 0 0% 63.9%;
+
+    --accent: 0 0% 14.9%;
+    --accent-foreground: 0 0% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 0 0% 14.9%;
+    --input: 0 0% 14.9%;
+    --ring: 0 0% 83.1%;
+    
+    --glass: 0 0% 0% / 0.4;
+    --glass-border: 0 0% 100% / 0.1;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground selection:bg-primary selection:text-primary-foreground;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}
+
+@layer components {
+  .apple-glass {
+    @apply backdrop-blur-3xl bg-opacity-80 border border-white/20 dark:border-white/10 shadow-2xl;
+    background-color: hsl(var(--glass));
+  }
+  
+  .bento-card {
+    @apply rounded-[2.5rem] p-8 transition-all duration-500 hover:scale-[1.005] hover:shadow-2xl border border-border bg-card/40 backdrop-blur-md;
+  }
+
+  .sidebar-item {
+    @apply flex items-center gap-3 px-6 py-4 rounded-3xl transition-all duration-300 font-medium text-sm cursor-pointer active:scale-95;
+  }
+
+  .sidebar-item-active {
+    @apply bg-primary text-primary-foreground shadow-lg shadow-primary/20;
+  }
+
+  .sidebar-item-inactive {
+    @apply text-muted-foreground hover:bg-secondary hover:text-foreground;
+  }
+
+  .premium-input {
+    @apply bg-zinc-100/50 dark:bg-zinc-900/50 border border-transparent focus:border-primary/20 focus:bg-white dark:focus:bg-black rounded-2xl p-4 outline-none transition-all duration-300 text-base;
+  }
+
+  .apple-button {
+    @apply rounded-2xl px-8 py-4 font-semibold transition-all duration-300 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed shadow-sm;
+  }
+
+  .apple-button-primary {
+    @apply bg-primary text-primary-foreground hover:opacity-90;
+  }
+
+  .apple-button-secondary {
+    @apply bg-secondary text-foreground hover:bg-secondary/80 border border-border/50;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-zinc-400/20 rounded-full hover:bg-zinc-400/40 transition-colors;
+}
+
+/* Animations */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}

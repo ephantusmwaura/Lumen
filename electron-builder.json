@@ -1,0 +1,43 @@
+{
+  "appId": "com.lumen.workforce",
+  "productName": "Lumen Workforce",
+  "executableName": "LumenWorkforce",
+  "directories": {
+    "output": "dist"
+  },
+  "files": [
+    "electron/**/*.js",
+    "database/db.js",
+    "database/schema.sql",
+    "out/**/*",
+    "node_modules/**/*",
+    "package.json"
+  ],
+  "extraResources": [
+    {
+      "from": "database/schema.sql",
+      "to": "database/schema.sql"
+    },
+    {
+      "from": ".env",
+      "to": ".env"
+    }
+  ],
+  "win": {
+    "target": [
+      {
+        "target": "nsis",
+        "arch": ["x64"]
+      }
+    ]
+  },
+  "nsis": {
+    "oneClick": false,
+    "perMachine": true,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "Lumen Workforce"
+  },
+  "asar": true
+}
